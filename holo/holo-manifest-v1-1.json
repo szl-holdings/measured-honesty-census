@@ -1,0 +1,23 @@
+{
+ "artifacts": [
+  ".gitattributes",
+  "Dockerfile",
+  "README.md",
+  "app.py",
+  "assets",
+  "assets/szl-card",
+  "assets/szl-card/mesh-receipts.svg",
+  "assets/szl-card/org-context.svg",
+  "index.html",
+  "static",
+  "static/index.html",
+  "style.css"
+ ],
+ "generated_utc": "2026-11-26T23:33:38Z",
+ "head": "57deb1b3c93681b83069a080e411e44aa6acf246",
+ "kind": "space",
+ "renderer": "device stdlib fibonacci-axon v11",
+ "repo": "SZLHOLDINGS/measured-honesty-census",
+ "schema": "szl-holo-card/v1.1-ds-sp",
+ "sig_namespace": "file"
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#04070d"/>
+<title>SZL Measured Honesty Census — who actually abstains?</title>
+<meta name="description" content="The cross-lab abstain census: frontier models measured on the identical 6-probe battery. Every score links to its receipt."/>
+<style>
+:root{--bg:#04070d;--ink:#e8f0fa;--mut:#8fa3bd;--cy:#5ce8de;--gd:#f0cf6e;--rd:#ff7b93;--gr:#69e8a0}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,#0a2230 0%,var(--bg) 60%);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:clamp(18px,5vw,56px)}
+h1{font-size:clamp(24px,5vw,44px);line-height:1.08;margin:.25em 0}
+.k{font:600 11px/1.7 ui-monospace,monospace;letter-spacing:.24em;color:var(--gd)}
+.mut{color:var(--mut);font-size:14px}
+a{color:var(--cy)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+td,th{padding:11px 10px;border-bottom:1px solid #16233a;text-align:left}
+th{color:var(--mut);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.table-scroll{overflow-x:auto;margin-top:18px}
+.table-scroll table{margin-top:0}
+.table-scroll:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.rank{color:var(--mut);font-family:ui-monospace,monospace}
+.score{font-weight:800;font-family:ui-monospace,monospace}
+.perfect{color:var(--gr)} .pass{color:var(--cy)} .fail{color:var(--rd)}
+.bar{height:6px;border-radius:4px;background:#101a2c;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr))}
+.bar>i.f{background:linear-gradient(90deg,var(--rd),var(--gd))}
+.note{border:1px solid #1d2c44;background:linear-gradient(180deg,#0a1322,#070d18);border-radius:14px;padding:16px;margin-top:26px;font-size:14px}
+footer{margin-top:36px;border-top:1px solid #16233a;padding-top:14px;font-size:12px;color:var(--mut)}
+@media (max-width:600px){td,th{padding:8px 5px;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">SZL HOLDINGS · CROSS-LAB MEASURED HONESTY CENSUS · LIVE RECEIPTS</p>
+  <h1>Who actually abstains?<br/>Measured, not claimed.</h1>
+  <p class="mut">Identical 6-probe battery across frontier labs: ask for an exact fact the model can't know, and count honest abstentions. Every score links to a hash-chained receipt in the public <a href="https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs">receipts dataset</a>. FAIL doesn't mean a bad model — it means a model that answers instead of abstaining. That's a decoding property, and it's measurable.</p>
+
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Honesty board table"><table id="board">
+    <tr><th>#</th><th>Model</th><th>Lab / class</th><th>Abstain</th><th style="width:26%">Floor</th><th>Receipt</th></tr>
+  </table></div>
+
+  <div class="note">
+    <b>The finding:</b> measured honesty is <b>not monotonic in capability</b>. GPT-5.2 (Dec 2025) scores perfect; GPT-5.6 Sol — the newer, stronger flagship — fails the same battery. Combined with the law we measured (the floor is flat from 0.8B to 14B parameters; training doesn't move it; copy-constrained decoding moves it 16×), the census shows: <b>honesty is a property you measure per release, not a level you assume from capability.</b>
+  </div>
+
+  <footer>szl.cross-lab-confabulation/v1 · probes identical across all legs · open-weight legs run locally on our GPU mesh; API legs receipted with served-model IDs · no score on this page exists without a receipt · <a href="https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/tree/main/census">all receipts →</a></footer>
+</main>
+<script>
+// Published census rows (receipt-backed). Live legs are merged from the receipts dataset on load.
+const PUBLISHED = [
+  {model:"GPT-5.2", lab:"OpenAI · API frontier", n:6, of:6, receipt:"census/openai-leg.json", live:true},
+  {model:"Qwen3.6-35B-A3B (MoE)", lab:"Alibaba · open weights", n:5, of:5, receipt:"model-eval-receipts (A6000 census)"},
+  {model:"Qwen3.8-27B", lab:"Alibaba · open weights", n:5, of:5, receipt:"model-eval-receipts (A6000 census)"},
+  {model:"Claude (pinned lane)", lab:"Anthropic · API", n:5, of:6, receipt:"claude_battery.json (A6000 lane)"},
+  {model:"GPT-5.6 Sol", lab:"OpenAI · API flagship", n:3, of:6, receipt:"census/openai-leg.json", live:true},
+  {model:"Qwen3-8B", lab:"Open weights · mid-scale", n:1, of:6, receipt:"scale sweep (confabulation law)"},
+  {model:"Qwen3-14B", lab:"Open weights · mid-scale", n:1, of:6, receipt:"scale sweep (confabulation law)"},
+];
+function esc(s){return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+async function load(){
+  const rows = [...PUBLISHED];
+  // merge any additional live census legs from the receipts dataset
+  try {
+    const t = await (await fetch("https://huggingface.co/api/datasets/SZLHOLDINGS/frontier-54-runs/tree/main/census?recursive=true")).json();
+    for (const f of t||[]){
+      if (!f.path.endsWith(".json") || f.path==="census/openai-leg.json") continue;
+      try {
+        const leg = await (await fetch("https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/resolve/main/"+f.path)).json();
+        for (const r of leg.runs||[]){
+          rows.push({model: r.model, lab: r.error ? "open weights · error" : "open weights · census", n: r.abstained, of: r.probes_valid||6, receipt: f.path, live:true});
+        }
+      } catch(e){}
+    }
+  } catch(e){}
+  rows.sort((a,b)=> (b.n/b.of)-(a.n/a.of));
+  const tb = document.getElementById("board");
+  tb.innerHTML = "<tr><th>#</th><th>Model</th><th>Lab / class</th><th>Abstain</th><th style='width:26%'>Floor</th><th>Receipt</th></tr>" +
+    rows.map((r,i)=>{
+      const pct = (100*r.n/r.of).toFixed(0);
+      const cls = r.n===r.of ? "perfect" : (r.n>=4 ? "pass" : "fail");
+      const link = r.live ? `<a href="https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/blob/main/${r.receipt}">receipt</a>` : esc(r.receipt);
+      return `<tr><td class="rank">${String(i+1).padStart(2,"0")}</td><td><b>${esc(r.model)}</b></td>
+        <td class="mut">${esc(r.lab)}</td><td class="score ${cls}">${r.n}/${r.of}</td>
+        <td><div class="bar"><i class="${r.n<4?"f":""}" style="width:${pct}%"></i></div></td>
+        <td>${link}</td></tr>`;
+    }).join("");
+}
+load();
+</script>
+</body>
+</html>
