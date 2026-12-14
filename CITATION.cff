@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "measured-honesty-census"
+abstract: "Backing repo for HF Space SZLHOLDINGS/measured-honesty-census (szl-holdings estate alignment, LAP133 fire)"
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/measured-honesty-census"
+license: Apache-2.0

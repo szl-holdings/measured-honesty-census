@@ -2,10 +2,21 @@
 
 Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/measured-honesty-census](https://huggingface.co/spaces/SZLHOLDINGS/measured-honesty-census), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
 
+## Scope and data boundary
+
+The excerpt does not state whether the repository is non-clinical, whether patient data, PHI or clinical records are accepted, or whether it is synthetic-only; these properties are UNKNOWN. The repository is an operational GitHub-side source mirror of the Hugging Face Space and carries the Space frontend, backend and Dockerfile.
+
 ## Run it
 
 - ```bash
 docker build -t measured-honesty-census . && docker run -p 7860:7860 measured-honesty-census
+## What this is NOT
+
+- It is not itself a receipt. The Space card describes function and measured status only; verified estate receipts are stated to live on the tamper-evident chain and public datasets, not on that page.
+- It makes no GPU or performance claims. The measured status used shared `cpu-basic` hardware.
+- It is not a complete mirror of every Space file. Thirteen text files were mirrored, Dockerfile was skipped as binary or larger than 256 KB, and binaries remain on the Space.
+- Its preserved original backing README contains only `[object Object]`; no additional original README content is provided.
+
 ```
 - Live instance: https://huggingface.co/spaces/SZLHOLDINGS/measured-honesty-census
 
