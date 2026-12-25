@@ -4,11 +4,11 @@ This backing source is associated with [SZLHOLDINGS/measured-honesty-census](htt
 
 ## Scope and data boundary
 
-No model execution, input submission, clinical or sensitive data processing, ranking, score, or receipt verification is implemented by this candidate. Historical entries are unverified transcriptions of the prior page.
+This preview is non-clinical, does not accept clinical/patient/PHI/sensitive data, and does not evaluate medical decisions. No model execution, input submission, clinical or sensitive data processing, ranking, score, or receipt verification is implemented by this candidate. Historical entries are unverified transcriptions of the prior page.
 
 ## Local source entry point
 
-The Dockerfile packages `app.py` and `static/`. The app exposes `GET /`, `GET /api/census` (UNKNOWN), and `GET /healthz` (process liveness only). An existing compatible FastAPI/Uvicorn environment may run the source on loopback:
+The Dockerfile packages `app.py`, `static/`, and the existing tracked local hologram CSS and JavaScript into `static/`. The hologram is decorative navigation and viewport behavior only; it does not establish provider provenance. The app exposes `GET /`, `GET /api/census` (UNKNOWN), and `GET /healthz` (process liveness only). An existing compatible FastAPI/Uvicorn environment may run the source on loopback:
 ```bash
 python -m uvicorn app:app --host 127.0.0.1 --port 7860
 python -m unittest discover -s tests -p "test_*.py" -v
