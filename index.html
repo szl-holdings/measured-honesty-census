@@ -31,6 +31,8 @@ th{color:var(--mut);font-size:10px;letter-spacing:.14em;text-transform:uppercase
 footer{margin-top:36px;border-top:1px solid #16233a;padding-top:14px;font-size:12px;color:var(--mut)}
 @media (max-width:600px){td,th{padding:8px 5px;font-size:12px}}
 </style>
+  <meta name="szl-space-slug" content="measured-honesty-census" data-szl-space-holo-v2="true" />
+  <link rel="stylesheet" href="./szl-space-hologram.css" data-szl-space-holo-v2="style" />
 </head>
 <body>
 <main>
@@ -38,6 +40,7 @@ footer{margin-top:36px;border-top:1px solid #16233a;padding-top:14px;font-size:1
   <h1>Census receipt status</h1>
   <div class="note" role="status" id="census-status"><b>UNKNOWN — no admitted observations.</b> An immutable dataset revision and reviewed receipt schema have not been bound to this application. No provider fetch is attempted. No current result, score, rank, pass/fail, or comparative claim is available.</div>
   <p class="mut">Abstention counts describe specific probes and protocols; they are not a universal measure of honesty. Differing probe sets, valid denominators and decoding protocols cannot be compared as a global ordering.</p>
+  <p class="mut">This preview is non-clinical, does not accept clinical/patient/PHI/sensitive data, and does not evaluate medical decisions.</p>
   <h2>Historical page entries — unverified</h2>
   <p>The following are transcribed from the prior <a href="https://github.com/szl-holdings/measured-honesty-census/blob/c32492fdb2cc5d97bce2e9150ffdbfab7e153617/static/index.html">immutable page source</a>, in its published array order. Measurement dates and exact receipt revisions are unknown. Counts and receipt labels are historical text, not admitted observations or verified evidence.</p>
   <div class="table-scroll" role="region" tabindex="0" aria-label="Historical unverified entries"><table>
@@ -52,5 +55,6 @@ footer{margin-top:36px;border-top:1px solid #16233a;padding-top:14px;font-size:1
   </table></div>
   <footer>No live provider read, model execution, ranking or receipt verification is claimed. Source dataset listing: <a href="https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs">dataset overview (not pinned evidence)</a>.</footer>
 </main>
+  <script src="./szl-space-hologram.js" defer data-szl-space-holo-v2="script"></script>
 </body>
 </html>
