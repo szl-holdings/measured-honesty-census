@@ -4,5 +4,6 @@ RUN pip install --no-cache-dir fastapi uvicorn
 COPY app.py .
 RUN mkdir -p /app/static
 COPY static/ ./static/
+COPY szl-space-hologram.css szl-space-hologram.js ./static/
 EXPOSE 7860
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7860"]

@@ -1,30 +1,25 @@
-# measured-honesty-census (GitHub backing repo: WIRED)
+# measured-honesty-census (GitHub backing source: provider binding UNKNOWN)
 
-Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/measured-honesty-census](https://huggingface.co/spaces/SZLHOLDINGS/measured-honesty-census), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
+This backing source is associated with [SZLHOLDINGS/measured-honesty-census](https://huggingface.co/spaces/SZLHOLDINGS/measured-honesty-census). Its provider source contract is not reverified. The source candidate explicitly shows UNKNOWN with no admitted receipt observations and no provider fetch. It does not establish live deployment parity.
 
 ## Scope and data boundary
 
-The excerpt does not state whether the repository is non-clinical, whether patient data, PHI or clinical records are accepted, or whether it is synthetic-only; these properties are UNKNOWN. The repository is an operational GitHub-side source mirror of the Hugging Face Space and carries the Space frontend, backend and Dockerfile.
+This preview is non-clinical, does not accept clinical/patient/PHI/sensitive data, and does not evaluate medical decisions. No model execution, input submission, clinical or sensitive data processing, ranking, score, or receipt verification is implemented by this candidate. Historical entries are unverified transcriptions of the prior page.
 
-## Run it
+## Local source entry point
 
-- ```bash
-docker build -t measured-honesty-census . && docker run -p 7860:7860 measured-honesty-census
-## What this is NOT
-
-- It is not itself a receipt. The Space card describes function and measured status only; verified estate receipts are stated to live on the tamper-evident chain and public datasets, not on that page.
-- It makes no GPU or performance claims. The measured status used shared `cpu-basic` hardware.
-- It is not a complete mirror of every Space file. Thirteen text files were mirrored, Dockerfile was skipped as binary or larger than 256 KB, and binaries remain on the Space.
-- Its preserved original backing README contains only `[object Object]`; no additional original README content is provided.
-
+The Dockerfile packages `app.py`, `static/`, and the existing tracked local hologram CSS and JavaScript into `static/`. The hologram is decorative navigation and viewport behavior only; it does not establish provider provenance. The app exposes `GET /`, `GET /api/census` (UNKNOWN), and `GET /healthz` (process liveness only). An existing compatible FastAPI/Uvicorn environment may run the source on loopback:
+```bash
+python -m uvicorn app:app --host 127.0.0.1 --port 7860
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
-- Live instance: https://huggingface.co/spaces/SZLHOLDINGS/measured-honesty-census
+No container build, deployment, dependency upgrade, or provider call was qualified by this candidate.
 
 ## Alignment facts
 
-- Text files mirrored from the Space tree: 13
-- Skipped (binary or >256KB): Dockerfile. Binaries remain on the Space; nothing was fabricated to fill them.
-- Alignment receipt: SZLHOLDINGS/wave-logs mesh/2026-12-08/ouroboros/github-wiring-lap/
+The historical wiring receipt reported 13 text files and listed Dockerfile as skipped; Dockerfile is present in the inspected GitHub source. The historical Space card below does not establish current runtime, receipt verification, or parity.
+
+Before admitting observations, obtain an owner-approved canonical publisher source, immutable census dataset revision and reviewed per-producer schema, verify exact source bytes and path, then test bounded positive denominators, error exclusion and explicit missing/degraded states. The current boundary admits nothing.
 
 ## Original backing README (verbatim, preserved)
 
