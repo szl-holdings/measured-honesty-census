@@ -85,7 +85,7 @@ The cross-lab abstain census: frontier models measured on identical probes — w
 
 A receipt-bearing dataset of the [SZL Holdings](https://huggingface.co/SZLHOLDINGS) estate: every artifact family carries its dated audit and source links.
 
-- **Repo:** [SZLHOLDINGS/measured-honesty-census](https://huggingface.co/SZLHOLDINGS/measured-honesty-census)
+- **Repo:** [SZLHOLDINGS/measured-honesty-census](https://huggingface.co/spaces/SZLHOLDINGS/measured-honesty-census)
 - **Canonical source:** https://github.com/szl-holdings (org)
 
 <p><img src="assets/szl-card/mesh-receipts.svg" alt="Receipt families" width="720" /></p>
